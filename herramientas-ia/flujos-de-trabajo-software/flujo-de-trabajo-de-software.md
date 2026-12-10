@@ -204,15 +204,15 @@ Una tarea está terminada cuando cumple los criterios de aceptación, el código
 
 | Fase | ¿Se usa? | Cómo |
 |------|----------|------|
-| [Análisis y estado del arte](../01-analisis/) | Sí | Se decide qué flujo encaja con el proyecto (tamaño del equipo, cómo se entrega, madurez de las pruebas) |
-| [Requisitos](../02-requisitos/) | Sí | Historias de usuario y criterios de aceptación; define cuándo una tarea está «lista para empezar» |
-| [Diseño](../03-diseno/) | Sí | Las decisiones de diseño se registran en el repositorio y se revisan por pull request |
-| [Enfoque y arquitectura](../04-enfoque-y-arquitectura/) | Sí | Se elige metodología y flujo de código; las decisiones de arquitectura se documentan |
-| [Entorno y control de versiones](../05-entorno-y-control-de-versiones/) | Sí, es el núcleo | Git, ramas, convenciones de commits, protección de la rama principal y plantilla de PR |
-| [Implementación](../06-implementacion/) | Sí | Una rama por tarea, commits pequeños, pruebas junto al código |
-| [Pruebas](../07-pruebas/) | Sí | La integración continua ejecuta las pruebas en cada pull request |
-| [Despliegue](../08-despliegue/) | Sí | Entornos (local, staging, producción) y despliegue desde el artefacto validado |
-| [Mantenimiento y documentación](../09-mantenimiento-y-documentacion/) | Sí | Monitoreo, correcciones urgentes (hotfix) y retrospectiva; la documentación vive en el repositorio |
+| [Análisis y estado del arte]| Sí | Se decide qué flujo encaja con el proyecto (tamaño del equipo, cómo se entrega, madurez de las pruebas) |
+| [Requisitos] | Sí | Historias de usuario y criterios de aceptación; define cuándo una tarea está «lista para empezar» |
+| [Diseño]| Sí | Las decisiones de diseño se registran en el repositorio y se revisan por pull request |
+| [Enfoque y arquitectura] | Sí | Se elige metodología y flujo de código; las decisiones de arquitectura se documentan |
+| [Entorno y control de versiones] | Sí, es el núcleo | Git, ramas, convenciones de commits, protección de la rama principal y plantilla de PR |
+| [Implementación] | Sí | Una rama por tarea, commits pequeños, pruebas junto al código |
+| [Pruebas] | Sí | La integración continua ejecuta las pruebas en cada pull request |
+| [Despliegue] | Sí | Entornos (local, staging, producción) y despliegue desde el artefacto validado |
+| [Mantenimiento y documentación] | Sí | Monitoreo, correcciones urgentes (hotfix) y retrospectiva; la documentación vive en el repositorio |
 
 ### Qué verificar siempre cuando una IA ayuda
 
