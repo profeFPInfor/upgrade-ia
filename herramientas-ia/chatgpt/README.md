@@ -94,7 +94,7 @@ Por tanto, el resultado esperado es:
 
 Para comprobarlo, se puede ejecutar el programa en un entorno Java y comparar el resultado con el esperado.
 
-**Resultado de la prueba:** completar después de ejecutar el código, indicando si funciona correctamente y si se ha encontrado algún error.
+**Resultado de la prueba:** He ejecutado el programa en Java y ha funcionado correctamente. La consola ha mostrado el resultado `Numeros pares: 3`, que coincide con el resultado esperado, ya que los números pares del array son 2, 8 y 14.
 
 ## 5. Ventajas y limitaciones
 
