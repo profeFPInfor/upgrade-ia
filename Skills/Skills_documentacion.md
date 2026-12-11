@@ -39,6 +39,8 @@
 
 **Conclusiones y Recomendaciones**
 
+**Anexo A — Prueba práctica (validación de una skill)**
+
 
 ## Bloque I: Fundamentos y Contexto
 
@@ -548,20 +550,22 @@ Este documento debe revisarse periódicamente. Las siguientes preguntas están d
 
 #### 16.2 Referencias y marcos citados
 
-- **EU AI Act** — Reglamento (UE) 2024/1689. Artículos 9 (gestión de riesgos), 11-13 (documentación técnica y registro), 14 (supervisión humana), 72-73 (monitorización poscomercialización e incidentes).
-- **ISO/IEC 42001** — Sistema de gestión de inteligencia artificial. Cláusula 6.1 y Anexos A.4, A.6, A.8, A.9, A.10.
-- **NIST AI Risk Management Framework (AI RMF 1.0)** — Funciones *Govern*, *Map*, *Measure*, *Manage*.
-- **OWASP Agentic Skills Top 10 (AST10)** — Marco de riesgos de seguridad para skills de agentes; versión 1.0 publicada en agosto de 2026.
-- **Agent Skills Specification** — Especificación abierta del formato `SKILL.md`, disponible en agentskills.io.
-- **ClawHavoc (enero de 2026)** — Campaña de infiltración de 1,184 skills maliciosas en el mercado ClawHub.
-- **Agent Skills in the Wild (Liu et al., arXiv:2601.10338)** — Estudio empírico de 31,132 skills; 26.1% con al menos una vulnerabilidad.
-- **Agent Skills Ecosystem: A Quantitative Analysis (arXiv:2602.08004)** — Análisis de 40,285 skills; crecimiento 18.5× en 20 días y 46.3% de duplicados.
+*Cada enlace se abrió y comprobó el 11 de diciembre de 2026.*
+
+- **[EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)** — Reglamento (UE) 2024/1689. Artículos 9 (gestión de riesgos), 11-13 (documentación técnica y registro), 14 (supervisión humana), 72-73 (monitorización poscomercialización e incidentes).
+- **[ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html)** — Sistema de gestión de inteligencia artificial. Cláusula 6.1 y Anexos A.4, A.6, A.8, A.9, A.10.
+- **[NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework)** — Funciones *Govern*, *Map*, *Measure*, *Manage*.
+- **[OWASP Agentic Skills Top 10 (AST10)](https://owasp.org/www-project-agentic-skills-top-10)** — Marco de riesgos de seguridad para skills de agentes; versión 1.0 publicada en agosto de 2026. El caso [ClawHavoc (enero de 2026)](https://owasp.org/www-project-agentic-skills-top-10/case-studies) documenta la infiltración de 1,184 skills maliciosas en el mercado ClawHub.
+- **[Agent Skills Specification](https://agentskills.io/specification.md)** — Especificación abierta del formato `SKILL.md`, disponible en agentskills.io.
+- **Agent Skills in the Wild (Liu et al., [arXiv:2601.10338](https://arxiv.org/abs/2601.10338))** — Estudio empírico de 31,132 skills; 26.1% con al menos una vulnerabilidad.
+- **Análisis cuantitativo del ecosistema de skills ([arXiv:2602.08004](https://arxiv.org/abs/2602.08004))** — Análisis de 40,285 skills; crecimiento 18.5× en 20 días y 46.3% de duplicados.
 
 ### 17. Registro de Cambios de la Documentación
 
 | Versión | Fecha | Cambios principales | Autor |
 |---|---|---|---|
-| 1.0 | 18 de noviembre de 2026 | Versión inicial completa. Cubre los 17 apartados, modelo de gobernanza por niveles, listas de verificación y mapeo normativo. |  |
+| 1.0 | 18 de noviembre de 2026 | Versión inicial completa. Cubre los 17 apartados, modelo de gobernanza por niveles, listas de verificación y mapeo normativo. | Fatma Erguibi |
+| 1.1 | 11 de diciembre de 2026 | Referencias de la Sección 16.2 enlazadas y verificadas; Anexo A con la prueba práctica (skill de ejemplo + validador). | Fatma Erguibi |
 
 
 ## Conclusiones y Recomendaciones
@@ -588,4 +592,40 @@ Este documento debe revisarse periódicamente. Las siguientes preguntas están d
 6. **Revisar este documento anualmente** y siempre que ocurra un incidente material, utilizando las preguntas guía de la Sección 15 como estructura de la revisión.
 
 La conclusión final es que **el ecosistema de skills ya no es un experimento**: es una capa de infraestructura para agentes de IA, con decenas de miles de artefactos en circulación y un historial documentado de ataques a escala. Tratarlo como infraestructura —con los controles, la trazabilidad y la gobernanza que la infraestructura exige— es la única vía para que su promesa de reutilización y especialización se realice sin reproducir los fallos que la ausencia de límites ya ha demostrado.
+
+---
+
+## Anexo A — Prueba práctica (validación de una skill)
+
+Para comprobar que las reglas de la Sección 4.1 son aplicables y no solo teóricas, se ha creado una skill de ejemplo y un validador automático que las implementa:
+
+- **Skill de ejemplo:** [`Skills/ejemplo/informe-semanal/SKILL.md`](ejemplo/informe-semanal/SKILL.md)
+- **Validador:** [`Skills/validar_skill.js`](validar_skill.js) — se ejecuta con `node Skills/validar_skill.js <ruta/SKILL.md>`
+
+El validador comprueba: frontmatter YAML presente, `name` (1-64 caracteres, minúsculas, dígitos y guiones, sin guiones al inicio, al final ni consecutivos, y coincidente con el nombre del directorio padre), `description` (1-1024 caracteres) y cuerpo de instrucciones no vacío.
+
+**Prueba 1 — skill válida (ejecutada el 11 de diciembre de 2026):**
+
 ```
+$ node Skills/validar_skill.js Skills/ejemplo/informe-semanal/SKILL.md
+Validando: Skills/ejemplo/informe-semanal/SKILL.md
+  [OK] frontmatter YAML presente
+  [OK] name valido y coincide con el directorio
+  [OK] description dentro de 1-1024 caracteres
+  [OK] cuerpo de instrucciones no vacio
+RESULTADO: SKILL.md VALIDA
+```
+
+**Prueba 2 — skill intencionalmente rota** (name con mayúsculas, sin description y sin cuerpo):
+
+```
+$ node Skills/validar_skill.js <ruta>/SKILL.md
+Validando: <ruta>/SKILL.md
+  [FALLO] "name" solo admite minusculas, digitos y guiones, sin guiones al inicio, al final ni consecutivos
+  [FALLO] "name" (Skill-Mala) debe coincidir con el nombre del directorio padre (skill-mala)
+  [FALLO] Falta el campo obligatorio "description"
+  [FALLO] El SKILL.md no contiene instrucciones tras el frontmatter
+RESULTADO: SKILL.md NO VALIDA (4 error(es))
+```
+
+Las dos pruebas son reproducibles en local con Node.js usando los comandos anteriores: la skill válida sale con código de salida 0 y la rota con código de salida 1.
