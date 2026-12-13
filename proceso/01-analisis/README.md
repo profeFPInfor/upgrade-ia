@@ -25,7 +25,7 @@ Herramientas que se usan: *(pendiente; enlazar a [`herramientas-ia/`](../../herr
 
 ## Aportaciones de la clase
 
-*(Aún no hay aportaciones. Cada una se añade en esta carpeta, con una nota de lo que aporta.)*
+- [Estado del arte: asistentes de programación con IA](sota-asistentes-programacion-ia.md): compara OpenCode, Claude Code, GitHub Copilot y Google Antigravity con una matriz de criterios ponderados, y razona cuál usar en clase.
 
 ## Errores frecuentes y fuentes
 
