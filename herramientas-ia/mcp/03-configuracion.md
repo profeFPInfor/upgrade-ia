@@ -15,3 +15,4 @@ Los clientes MCP suelen configurarse mediante un bloque JSON donde se declaran l
     }
   }
 }
+```
